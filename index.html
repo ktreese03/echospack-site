@@ -68,12 +68,14 @@ nav .btn{min-height:40px;padding:0 16px}
 .reviews{background:var(--card);border-block:1px solid var(--line)}
 .rhead{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
 .stars{color:var(--gold);letter-spacing:2px;font-size:22px}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:30px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-top:30px;align-items:start}
 .rcard{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
 .rcard .who{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.av{width:38px;height:38px;border-radius:50%;background:var(--line)}
-.bar{height:10px;border-radius:6px;background:var(--line);margin:8px 0}
-.demo{display:inline-block;margin-top:16px;font-size:13.5px;color:var(--soft);border:1px dashed var(--soft);border-radius:8px;padding:6px 10px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--forest);color:#f4efe3;display:grid;place-items:center;font-weight:700;flex:none}
+.rcard .stars{font-size:18px}
+.rcard p{margin:8px 0 0}
+.rcard small{color:var(--soft)}
+.lede .stars{font-size:18px;margin-right:6px}
 
 .pack{overflow-x:auto;scroll-snap-type:x mandatory;display:flex;gap:14px;padding:6px 2px 14px;margin-top:30px;scrollbar-width:thin}
 .pack img{flex:none;width:min(260px,72vw);aspect-ratio:3/4;object-fit:cover;border-radius:16px;scroll-snap-align:start}
@@ -151,15 +153,10 @@ footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
 <section class="band reviews" id="reviews">
 <div class="wrap">
 <div class="rhead">
-<div><h2>What pet parents say</h2><p class="lede">Straight from Google, updated automatically.</p></div>
-<a class="btn ghost" href="#" id="reviewLink">Leave a Google review</a>
+<div><h2>What pet parents say</h2><p class="lede"><span class="stars">★★★★★</span> 5.0 on Google</p></div>
+<a class="btn ghost" href="https://www.google.com/search?q=Echo%27s+Pack+LLC+Kansas+City" id="reviewLink">See all and leave a review</a>
 </div>
-<div class="rgrid" id="google-reviews">
-<div class="rcard"><div class="who"><div class="av"></div><div style="flex:1"><div class="bar" style="width:60%"></div></div></div><div class="stars">★★★★★</div><div class="bar"></div><div class="bar" style="width:85%"></div><div class="bar" style="width:70%"></div></div>
-<div class="rcard"><div class="who"><div class="av"></div><div style="flex:1"><div class="bar" style="width:50%"></div></div></div><div class="stars">★★★★★</div><div class="bar"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:55%"></div></div>
-<div class="rcard"><div class="who"><div class="av"></div><div style="flex:1"><div class="bar" style="width:65%"></div></div></div><div class="stars">★★★★★</div><div class="bar"></div><div class="bar" style="width:75%"></div><div class="bar" style="width:80%"></div></div>
-</div>
-<span class="demo">Demo placeholder: your real Google reviews load here on the live site.</span>
+<div class="rgrid" id="google-reviews"></div>
 </div>
 </section>
 
@@ -231,9 +228,16 @@ const services=[
 {name:"Basic obedience",desc:"Tailored training for the basics like loose-leash walking, sit, stay and come, for you and your dog together.",rates:[["Pricing","Ask me"]]}
 ];
 const photos=[["golden","Golden retriever in fall leaves"],["gsp-leaves","German shorthaired pointer in red leaves"],["collie","Black and white collie mix"],["pug","Black pug with a chew toy"],["aussie","Fluffy dog on a walk"],["mal-paw","Senior Malinois giving a paw"],["jrt","Terrier mix sitting politely"],["greyhound","Brindle greyhound and a border collie"],["maltese","White Maltese at the park"],["lab","Red lab in the kitchen"],["gsp","Pointer on a walk"],["mal-couch","Senior Malinois on the couch"]];
+const reviews=[
+{name:"Denise F.",service:"House and pet sitting",text:"Kenzie is AMAZING! She has a true calling to work with fur babies. We allowed her into our home for 2 weeks. She was thoughtful, courteous and overall displayed excellence! Our home was left just as Kenzie found it and most importantly our sweet Lacie Mae was well cared for every step of the way. We were given regular updates and photos. Not once was I worried about our sweet baby girl. I knew after our meet and greet that Kenzie would be the right person for this job and any others in the future. Highly recommend."},
+{name:"Mary J.",service:"Dog walking",text:"Absolutely would recommend Kenzie! She walks my dog and is always kind and very patient with my skittish fur baby. Kenzie definitely has a way with dogs!"},
+{name:"Alberto G.",service:"House and pet sitting",text:"I cannot recommend Kenzie enough for house sitting and pet sitting! She took such amazing care of my Nala and went above\u2026"},
+{name:"Abigail T.",service:"Cat care",text:"Kenzie was so sweet and caring to my kitty! She was very communicative, and was thorough and attentive to all of my\u2026"}
+];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("svc").innerHTML=services.map(s=>`<article class="card"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><ul class="rates">${s.rates.map(r=>`<li><span>${esc(r[0])}</span><b>${esc(r[1])}</b></li>`).join("")}</ul></article>`).join("");
 document.getElementById("chips").innerHTML=services.map(s=>`<label><input type="checkbox" name="service" value="${esc(s.name)}">${esc(s.name)}</label>`).join("");
+document.getElementById("google-reviews").innerHTML=reviews.map(r=>`<article class="rcard"><div class="who"><div class="av">${esc(r.name[0])}</div><div><b>${esc(r.name)}</b><br><small>${esc(r.service)}</small></div></div><div class="stars">★★★★★</div><p>${esc(r.text)}</p></article>`).join("");
 const g=document.getElementById("gallery");
 g.innerHTML=photos.map(p=>`<img src="img/${p[0]}.jpg" alt="${esc(p[1])}" loading="lazy">`).join("");
 const step=d=>g.scrollBy({left:d*(g.clientWidth*.8),behavior:"smooth"});
@@ -242,7 +246,6 @@ document.getElementById("next").onclick=()=>step(1);
 g.tabIndex=0;
 g.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
 document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();document.getElementById("sent").style.display="block"});
-document.getElementById("reviewLink").addEventListener("click",e=>e.preventDefault());
 }
 </script>
 </body>
