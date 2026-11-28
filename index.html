@@ -197,15 +197,15 @@ footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
 </div>
 </div>
 <form id="form">
-<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
 <label>Phone or email<input name="reply" required></label>
 <label class="full">Pet name(s) and breed<input name="pets" placeholder="e.g. Juniper, golden retriever"></label>
 <fieldset class="full" style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:15px;margin-bottom:8px">I'm interested in</legend><div class="chips" id="chips"></div></fieldset>
 <label>Start date<input type="date" name="start"></label>
 <label>Neighborhood<input name="area" placeholder="e.g. Brookside"></label>
 <label class="full">Anything else?<textarea name="message" placeholder="Schedule, routines, quirks..."></textarea></label>
-<button class="btn gold full" type="submit" style="justify-content:center">Send message</button>
-<div class="sent" id="sent" role="status">Demo only: on the live site this message goes straight to kktreese@echospack.com.</div>
+<button class="btn gold full" type="submit" id="send" style="justify-content:center">Send message</button>
+<div class="sent" id="sent" role="status"></div>
 </form>
 </div>
 </section>
@@ -245,7 +245,34 @@ document.getElementById("prev").onclick=()=>step(-1);
 document.getElementById("next").onclick=()=>step(1);
 g.tabIndex=0;
 g.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
-document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();document.getElementById("sent").style.display="block"});
+const form=document.getElementById("form"),sent=document.getElementById("sent"),send=document.getElementById("send");
+form.addEventListener("submit",async e=>{
+e.preventDefault();
+const fd=new FormData(form);
+const data={
+Name:fd.get("name"),
+"Phone or email":fd.get("reply"),
+Pets:fd.get("pets"),
+Services:fd.getAll("service").join(", "),
+"Start date":fd.get("start"),
+Neighborhood:fd.get("area"),
+Message:fd.get("message"),
+_subject:"New Echo's Pack inquiry from "+fd.get("name"),
+_template:"table",
+_captcha:"false"
+};
+send.disabled=true;send.textContent="Sending...";
+try{
+const r=await fetch("https://formsubmit.co/ajax/kktreese@echospack.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+const j=await r.json();
+if(!r.ok||String(j.success)!=="true")throw new Error();
+form.reset();
+sent.textContent="Thanks! Your message is on its way. I usually reply the same day.";
+}catch{
+sent.textContent="Sorry, that didn't go through. Please call or text 913-735-9611 or email kktreese@echospack.com.";
+}
+sent.style.display="block";send.disabled=false;send.textContent="Send message";
+});
 }
 </script>
 </body>
