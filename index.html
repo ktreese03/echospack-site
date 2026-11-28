@@ -71,11 +71,18 @@ nav .btn{min-height:40px;padding:0 16px}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-top:30px;align-items:start}
 .rcard{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
 .rcard .who{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.av{width:40px;height:40px;border-radius:50%;background:var(--forest);color:#f4efe3;display:grid;place-items:center;font-weight:700;flex:none}
-.rcard .stars{font-size:18px}
-.rcard p{margin:8px 0 0}
-.rcard small{color:var(--soft)}
-.lede .stars{font-size:18px;margin-right:6px}
+.rcard q{display:block;font-size:17px;font-style:italic;margin:0 0 10px;quotes:"\201C""\201D"}
+.rcard q::before{content:open-quote}.rcard q::after{content:close-quote}
+.rcard cite{font-size:14px;color:var(--soft);font-style:normal}
+
+.faq{border-block:1px solid var(--line)}
+.faqlist{display:grid;gap:12px;margin-top:30px;max-width:900px}
+.faqlist details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--card)}
+.faqlist summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faqlist summary::-webkit-details-marker{display:none}
+.faqlist summary::after{content:"+";font-size:20px;color:var(--gold);flex:none}
+.faqlist details[open] summary::after{content:"\2212"}
+.faqlist p{margin:12px 0 0;color:var(--soft)}
 
 .pack{overflow-x:auto;scroll-snap-type:x mandatory;display:flex;gap:14px;padding:6px 2px 14px;margin-top:30px;scrollbar-width:thin}
 .pack img{flex:none;width:min(260px,72vw);aspect-ratio:3/4;object-fit:cover;border-radius:16px;scroll-snap-align:start}
@@ -105,6 +112,7 @@ textarea{min-height:110px;resize:vertical}
 .chips label{display:flex;align-items:center;gap:8px;font-weight:500;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
 .chips input{width:auto;min-height:0;accent-color:var(--forest)}
 .sent{display:none;grid-column:1/-1;padding:16px 18px;border-radius:12px;background:var(--gold);color:#2a2414;font-weight:700;font-size:17px}
+.lede .stars{font-size:18px;margin-right:6px}
 
 footer{background:#222b20;color:#cfc8b4;padding:30px max(5vw,18px);font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -119,7 +127,7 @@ footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
 <header>
 <nav>
 <a class="brand" href="#top"><img src="img/logo.jpg" alt="Echo's Pack logo">Echo's Pack</a>
-<div class="links"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 <a class="btn gold" href="#contact">Free meet &amp; greet</a>
 </nav>
 </header>
@@ -139,6 +147,14 @@ footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
 <div class="badge"><div class="ring"></div><img src="img/kenzie-hero.jpg" alt="Kenzie with a senior Belgian Malinois"></div>
 </div>
 <svg class="ridge" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 56V38l120-22 90 16 140-30 110 26 80-12 150 28 120-34 140 30 100-18 150 24V56z"/></svg>
+</section>
+
+<section class="band" id="trust" style="padding-top:22px;padding-bottom:22px">
+<div class="wrap">
+<ul class="perks" style="margin-top:0;justify-content:center;text-align:center">
+<li>5 years veterinary experience</li><li>Canine CPR &amp; first aid certified</li><li>Insured</li><li>Owner-operated, one consistent caregiver</li>
+</ul>
+</div>
 </section>
 
 <section class="band" id="services">
@@ -172,11 +188,12 @@ footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
 
 <section class="band about" id="about">
 <div class="wrap">
-<img src="img/kenzie-mal.jpg" alt="Kenzie hugging a senior dog">
+<img src="img/kenzie-cat.jpg" alt="Kenzie smiling with an orange tabby cat">
 <div>
 <h2>Hi, I'm Kenzie</h2>
-<p>Echo's Pack is my small, owner-operated pet care business in Kansas City. When you book with me, you get me: the same face at your door, the same routine for your pup, and a quick photo update after every visit.</p>
-<p>I love the energetic trail dogs and the sleepy seniors equally, and I'm happy to work around meds, quirks and special routines.</p>
+<p>Echo's Pack is my small, owner-operated pet care business in Kansas City. When you book with me, you get me: the same face at your door, the same routine for your pet, and a quick photo update after every visit. No rotating staff and no app matching you with a different sitter every time, just one person who shows up when she says she will.</p>
+<p>Before Echo's Pack, I spent five years working as a veterinary technician, so I bring more than just a love of animals to every visit. I know what normal eating, drinking and energy look like for a dog or cat, I can tell early when something's off, and I'm comfortable giving meds, supplements or injections on schedule. I'm also certified in Canine First Aid &amp; CPR and insured through Pet Sitters Associates, so you can relax knowing I'm prepared if anything unexpected comes up.</p>
+<p>I care for more than dogs and cats, and I have experience with basic obedience and scent work too. I love the energetic trail dogs and the sleepy seniors equally, and I'm happy to work around meds, quirks and special routines.</p>
 <ul class="steps">
 <li><span><b>Reach out</b> with the form below, a call or a text.</span></li>
 <li><span><b>Free meet &amp; greet</b> so your pet and I can get acquainted.</span></li>
@@ -186,10 +203,18 @@ footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
 </div>
 </section>
 
+<section class="band faq" id="faq">
+<div class="wrap">
+<h2>Questions pet parents ask</h2>
+<p class="lede">If yours isn't here, just ask at the meet &amp; greet or send it through the form below.</p>
+<div class="faqlist" id="faqlist"></div>
+</div>
+</section>
+
 <section class="band contact" id="contact">
 <div class="wrap">
 <div>
-<h2>Let's set up a meet &amp; greet</h2>
+<h2>Let's get your best friend on the schedule</h2>
 <p class="lede">Tell me a little about your pet and what you need. I usually reply the same day.</p>
 <div class="direct">
 <a href="tel:+19137359611"><span>Call or text</span><strong>913-735-9611</strong></a>
@@ -201,6 +226,8 @@ footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
 <label>Phone or email<input name="reply" required></label>
 <label class="full">Pet name(s) and breed<input name="pets" placeholder="e.g. Juniper, golden retriever"></label>
 <fieldset class="full" style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:15px;margin-bottom:8px">I'm interested in</legend><div class="chips" id="chips"></div></fieldset>
+<label>Number of pets<input type="number" name="petcount" min="1" placeholder="1"></label>
+<label>Preferred contact method<select name="contactmethod"><option value="">No preference</option><option>Call</option><option>Text</option><option>Email</option></select></label>
 <label>Start date<input type="date" name="start"></label>
 <label>Neighborhood<input name="area" placeholder="e.g. Brookside"></label>
 <label class="full">Anything else?<textarea name="message" placeholder="Schedule, routines, quirks..."></textarea></label>
@@ -220,24 +247,30 @@ footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
 <script>
 {
 const services=[
-{name:"Dog walks",desc:"One-on-one neighborhood walks or longer adventures, with a water refill and paw wipe when we get home.",rates:[["30 minutes","$20"],["45 minutes","$30"],["60 minutes","$40"]]},
-{name:"Dog park trips",desc:"I pick up your pup and head to the dog park for an hour of running, sniffing and making friends.",rates:[["1 hour","$15"]]},
-{name:"Drop-in visits",desc:"Potty break, fresh food and water, meds if needed, litter boxes scooped, and plenty of attention.",rates:[["30 minutes","$20"]]},
-{name:"Overnight stays",desc:"I stay in your home so your pets keep their routine and never spend a night alone.",rates:[["Per night","$65"]]},
-{name:"Pet taxi",desc:"Rides to and from the vet, groomer or daycare, so your pet gets there even when you can't.",rates:[["Up to 10 miles round trip","$10"],["Each extra 5 miles","+$5"]]},
-{name:"Basic obedience",desc:"Tailored training for the basics like loose-leash walking, sit, stay and come, for you and your dog together.",rates:[["Pricing","Ask me"]]}
+{name:"Dog walks",desc:"One-on-one neighborhood walks or longer trail adventures, with a water refill and paw wipe when we get home. Dogs from the same household walk together at no extra charge.",rates:[["30 minutes","$20"],["45 minutes","$30"],["60 minutes","$40"]]},
+{name:"Drop-in visits",desc:"A potty break, fresh food and water, litter boxes scooped, meds given on schedule, and plenty of attention. Works well for cats, puppies on a midday schedule, or a quick daily check-in.",rates:[["30 minutes","$20"]]},
+{name:"Overnight stays",desc:"I stay the night in your home, so feeding, meds and bedtime happen on your pet's normal routine and nobody's ever alone overnight. Includes an evening and morning visit plus extra playtime.",rates:[["Per night","$65"]]},
+{name:"Basic obedience",desc:"One-on-one training for loose-leash walking, sit, stay and come, with an introduction to scent work if you're both up for it. Paced around your dog, not a one-size-fits-all program.",rates:[["Pricing","Ask me"]]},
+{name:"Dog park trips",desc:"A supervised trip to a KC-area dog park for off-leash play and socializing, with a water break and a full report when we're done.",rates:[["Per hour","$15"]]},
+{name:"Pet taxi",desc:"A ride to or from the vet, groomer or daycare when you can't make the drive yourself.",rates:[["Up to 10 mi round trip","$10"],["Each extra 5 mi","+$5"]]}
 ];
-const photos=[["golden","Golden retriever in fall leaves"],["gsp-leaves","German shorthaired pointer in red leaves"],["collie","Black and white collie mix"],["pug","Black pug with a chew toy"],["aussie","Fluffy dog on a walk"],["mal-paw","Senior Malinois giving a paw"],["jrt","Terrier mix sitting politely"],["greyhound","Brindle greyhound and a border collie"],["maltese","White Maltese at the park"],["lab","Red lab in the kitchen"],["gsp","Pointer on a walk"],["mal-couch","Senior Malinois on the couch"]];
-const reviews=[
-{name:"Denise F.",service:"House and pet sitting",text:"Kenzie is AMAZING! She has a true calling to work with fur babies. We allowed her into our home for 2 weeks. She was thoughtful, courteous and overall displayed excellence! Our home was left just as Kenzie found it and most importantly our sweet Lacie Mae was well cared for every step of the way. We were given regular updates and photos. Not once was I worried about our sweet baby girl. I knew after our meet and greet that Kenzie would be the right person for this job and any others in the future. Highly recommend."},
-{name:"Mary J.",service:"Dog walking",text:"Absolutely would recommend Kenzie! She walks my dog and is always kind and very patient with my skittish fur baby. Kenzie definitely has a way with dogs!"},
-{name:"Alberto G.",service:"House and pet sitting",text:"I cannot recommend Kenzie enough for house sitting and pet sitting! She took such amazing care of my Nala and went above\u2026"},
-{name:"Abigail T.",service:"Cat care",text:"Kenzie was so sweet and caring to my kitty! She was very communicative, and was thorough and attentive to all of my\u2026"}
+const photos=[["golden","Golden retriever in fall leaves"],["gsp-leaves","German shorthaired pointer in red leaves"],["collie","Black and white collie mix"],["pug","Black pug with a chew toy"],["aussie","Fluffy dog on a walk"],["mal-paw","Senior Malinois giving a paw"],["jrt","Terrier mix sitting politely"],["greyhound","Brindle greyhound and a border collie"],["maltese","White Maltese at the park"],["lab","Red lab in the kitchen"],["gsp","Pointer on a walk"],["mal-couch","Senior Malinois on the couch"],["jrt2","Jack Russell terrier in a patio chair"],["jrt3","Hound mix sitting by the curtains"],["gsp-walk","German shorthaired pointer on a leash walk"],["gsd","Dark sable German shepherd at mealtime"],["gsd-bowl","German shepherd mix sitting by its food bowl"],["maltese2","White Maltese indoors"],["pug-jrt","Pug and terrier mix sharing the couch"],["lab2","Yellow lab waiting by its bowl"],["cat-toy","Tabby cat reaching for a treat"],["gsp-car","German shorthaired pointer making a silly face in the car"],["shihtzu","Shih Tzu on a walk"],["woods-pups","Two dogs exploring the woods on a walk"],["corgi-mix","Fluffy dog in a bandana at the park"],["doodle","Chocolate labradoodle on a walk"]];
+const reviews=[["Kenzie is amazing! She has a true calling to work with fur babies. We allowed her into our home for two weeks and she was thoughtful, courteous and displayed total excellence. Our home was left just as she found it, and our sweet Lacie Mae was well cared for every step of the way, with regular updates and photos. I knew after our meet & greet that Kenzie would be the right person for this job and any others in the future. Highly recommend.","Denise Foster"],["I cannot recommend Kenzie enough for house sitting and pet sitting! She took such amazing care of my Nala and went above and beyond in every possible way. She kept me updated throughout the entire time with tons of pictures, messages, and little updates that made being away so much easier. Having someone you can completely trust with your home and your fur baby is priceless, and Kenzie exceeded every expectation. I would book her again in a heartbeat.","Alberto Gallegos"],["Absolutely would recommend Kenzie! She walks my dog and is always kind and very patient with my skittish fur baby. Kenzie definitely has a way with dogs!","Mary Johnston"],["Kenzie was so sweet and caring to my kitty! She was very communicative, and was thorough and attentive to all of my instructions. Hazel can be a hard cat to take care of, and Kenzie did a great job. I will definitely be booking with her again!","Abigail Tyree"]];
+const faqs=[
+["Are you insured?","Yes, I'm insured through Pet Sitters Associates, so you're covered while I'm in your home or out on a walk."],
+["Do you administer medications?","Yes. With my veterinary background I'm comfortable giving oral meds, injections or supplements on schedule at no extra charge."],
+["Do you care for multiple pets?","Absolutely, I regularly look after multi-pet households, dogs, cats and other animals together, during the same visit."],
+["How does the free meet & greet work?","We set up a no-cost visit before your first booking so your pet and I can get acquainted, you can walk me through routines, and I can answer any questions."],
+["How far do you travel?","I serve the Kansas City area. Send me your neighborhood through the form and I'll give you a quick yes or no."],
+["Do you offer recurring weekday walks?","Yes, many of my clients book a standing weekly schedule, which usually makes planning easier for both of us."],
+["How do overnight bookings work?","I arrive in the evening and stay through the morning, keeping feeding, meds and bedtime on your pet's normal routine, with updates sent your way."],
+["What if my pet has special behavioral needs?","Tell me about it at the meet & greet. Between my veterinary background and training experience I've worked with anxious, reactive and senior pets, and I'll be upfront if it's not a good fit."]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("svc").innerHTML=services.map(s=>`<article class="card"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><ul class="rates">${s.rates.map(r=>`<li><span>${esc(r[0])}</span><b>${esc(r[1])}</b></li>`).join("")}</ul></article>`).join("");
 document.getElementById("chips").innerHTML=services.map(s=>`<label><input type="checkbox" name="service" value="${esc(s.name)}">${esc(s.name)}</label>`).join("");
-document.getElementById("google-reviews").innerHTML=reviews.map(r=>`<article class="rcard"><div class="who"><div class="av">${esc(r.name[0])}</div><div><b>${esc(r.name)}</b><br><small>${esc(r.service)}</small></div></div><div class="stars">★★★★★</div><p>${esc(r.text)}</p></article>`).join("");
+document.getElementById("google-reviews").innerHTML=reviews.map(r=>`<div class="rcard"><div class="stars">★★★★★</div><q>${esc(r[0])}</q><cite>&mdash; ${esc(r[1])}</cite></div>`).join("");
+document.getElementById("faqlist").innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
 const g=document.getElementById("gallery");
 g.innerHTML=photos.map(p=>`<img src="img/${p[0]}.jpg" alt="${esc(p[1])}" loading="lazy">`).join("");
 const step=d=>g.scrollBy({left:d*(g.clientWidth*.8),behavior:"smooth"});
@@ -252,7 +285,9 @@ const fd=new FormData(form);
 const data={
 Name:fd.get("name"),
 "Phone or email":fd.get("reply"),
+"Preferred contact":fd.get("contactmethod"),
 Pets:fd.get("pets"),
+"Number of pets":fd.get("petcount"),
 Services:fd.getAll("service").join(", "),
 "Start date":fd.get("start"),
 Neighborhood:fd.get("area"),
