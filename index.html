@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Echo's Pack</title>
+<meta name="description" content="Echo's Pack LLC: dog walking, drop-in visits, overnight pet sitting and basic obedience training in Kansas City.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, outdoorsy, one person who loves dogs
+IDEA: a trail guide postcard, forest green with sunlit gold
+PICTURE: Kenzie and a dog, framed like the logo badge, with real client pups below
+COLOUR and TYPE: forest #2e3b2b, cream #f4efe3, gold #e9b44c; Fraunces + Figtree
+LAYOUT: hero, services, reviews, the pack, about, contact, footer
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f4efe3,#171d16);--card:light-dark(#fffdf7,#212a20);--ink:light-dark(#232b21,#ece6d6);--soft:light-dark(#5b6457,#b5b19f);--forest:#2e3b2b;--forest2:#3b4b37;--gold:#e9b44c;--line:light-dark(#ddd5c2,#33402f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,18px)}
+.lede{color:var(--soft);max-width:60ch;margin:12px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700}
+.btn.gold{background:var(--gold);color:#2a2414}
+.btn.ghost{border-color:currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:5;background:var(--forest);color:#f4efe3}
+nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px max(5vw,18px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-size:21px;font-weight:700}
+.brand img{width:44px;height:44px;border-radius:50%}
+.links{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+nav .btn{min-height:40px;padding:0 16px}
+
+.hero{background:var(--forest);color:#f4efe3;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero small{color:var(--gold);font-weight:700;font-size:15px}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:10px 0 16px}
+.hero h1 em{color:var(--gold)}
+.hero p{font-size:18px;max-width:46ch;opacity:.92;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.perks{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:28px;padding:0;list-style:none;font-weight:600;font-size:15px}
+.perks li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:8px}
+.badge{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+.badge .ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--gold);transform:translate(14px,10px)}
+.badge img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center 30%;border-radius:50%;border:8px solid #f4efe3}
+.ridge{display:block;width:100%;height:56px;margin-top:-1px;color:var(--bg)}
+
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:23px}
+.card p{margin:0;color:var(--soft)}
+.rates{list-style:none;padding:0;margin:auto 0 0;border-top:1px dashed var(--line)}
+.rates li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.rates b{white-space:nowrap;font-size:17px}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+
+.reviews{background:var(--card);border-block:1px solid var(--line)}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
+.stars{color:var(--gold);letter-spacing:2px;font-size:22px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:30px}
+.rcard{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.rcard .who{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--line)}
+.bar{height:10px;border-radius:6px;background:var(--line);margin:8px 0}
+.demo{display:inline-block;margin-top:16px;font-size:13.5px;color:var(--soft);border:1px dashed var(--soft);border-radius:8px;padding:6px 10px}
+
+.pack{overflow-x:auto;scroll-snap-type:x mandatory;display:flex;gap:14px;padding:6px 2px 14px;margin-top:30px;scrollbar-width:thin}
+.pack img{flex:none;width:min(260px,72vw);aspect-ratio:3/4;object-fit:cover;border-radius:16px;scroll-snap-align:start}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about p{margin:14px 0 0;max-width:60ch}
+.steps{display:grid;gap:12px;margin-top:22px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:14px;align-items:baseline}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--forest);color:#f4efe3;display:grid;place-items:center;font-weight:700;font-size:14px}
+
+.contact{background:var(--forest);color:#f4efe3}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px)}
+.contact .lede{color:#d8d2c0}
+.direct{display:grid;gap:12px;margin-top:26px}
+.direct a{display:flex;flex-direction:column;text-decoration:none;padding:14px 18px;border-radius:14px;background:var(--forest2)}
+.direct span{font-size:14px;opacity:.8}
+.direct strong{font-size:20px;overflow-wrap:anywhere}
+form{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;grid-template-columns:1fr 1fr}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;font-weight:500;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chips input{width:auto;min-height:0;accent-color:var(--forest)}
+.sent{display:none;grid-column:1/-1;padding:14px;border-radius:12px;background:light-dark(#e9f0e2,#2a3727)}
+
+footer{background:#222b20;color:#cfc8b4;padding:30px max(5vw,18px);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
+
+@media(max-width:820px){.hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}.badge{max-width:340px;order:-1}.links{display:none}}
+@media(max-width:520px){form{grid-template-columns:1fr}nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a class="brand" href="#top"><img src="img/logo.jpg" alt="Echo's Pack logo">Echo's Pack</a>
+<div class="links"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<a class="btn gold" href="#contact">Free meet &amp; greet</a>
+</nav>
+</header>
+
+<section class="hero" id="top">
+<div class="band wrap">
+<div>
+<small>Pet care in Kansas City</small>
+<h1>Your pet's new <em>best friend</em></h1>
+<p>Dog walks, drop-in visits, overnight stays and basic obedience training from one person who treats your pup like part of the pack.</p>
+<div class="cta">
+<a class="btn gold" href="#contact">Get in touch</a>
+<a class="btn ghost" href="tel:+19137359611">Call or text 913-735-9611</a>
+</div>
+<ul class="perks"><li>Free meet &amp; greet</li><li>Photo updates every visit</li><li>Happy trails. Happy tails.</li></ul>
+</div>
+<div class="badge"><div class="ring"></div><img src="img/kenzie-hero.jpg" alt="Kenzie with a senior Belgian Malinois"></div>
+</div>
+<svg class="ridge" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 56V38l120-22 90 16 140-30 110 26 80-12 150 28 120-34 140 30 100-18 150 24V56z"/></svg>
+</section>
+
+<section class="band" id="services">
+<div class="wrap">
+<h2>Services</h2>
+<p class="lede">Every visit is one-on-one and comes with photos so you know how it went.</p>
+<div class="svc" id="svc"></div>
+<p class="note">Not sure what fits? Start with a free meet &amp; greet and we'll figure it out together.</p>
+</div>
+</section>
+
+<section class="band reviews" id="reviews">
+<div class="wrap">
+<div class="rhead">
+<div><h2>What pet parents say</h2><p class="lede">Straight from Google, updated automatically.</p></div>
+<a class="btn ghost" href="#" id="reviewLink">Leave a Google review</a>
+</div>
+<div class="rgrid" id="google-reviews">
+<div class="rcard"><div class="who"><div class="av"></div><div style="flex:1"><div class="bar" style="width:60%"></div></div></div><div class="stars">★★★★★</div><div class="bar"></div><div class="bar" style="width:85%"></div><div class="bar" style="width:70%"></div></div>
+<div class="rcard"><div class="who"><div class="av"></div><div style="flex:1"><div class="bar" style="width:50%"></div></div></div><div class="stars">★★★★★</div><div class="bar"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:55%"></div></div>
+<div class="rcard"><div class="who"><div class="av"></div><div style="flex:1"><div class="bar" style="width:65%"></div></div></div><div class="stars">★★★★★</div><div class="bar"></div><div class="bar" style="width:75%"></div><div class="bar" style="width:80%"></div></div>
+</div>
+<span class="demo">Demo placeholder: your real Google reviews load here on the live site.</span>
+</div>
+</section>
+
+<section class="band" id="pack">
+<div class="wrap">
+<div class="rhead">
+<div><h2>Meet the pack</h2><p class="lede">A few of the good dogs I get to spend my days with.</p></div>
+<div class="arrows"><button id="prev" aria-label="Previous photos">&larr;</button><button id="next" aria-label="Next photos">&rarr;</button></div>
+</div>
+<div class="pack" id="gallery"></div>
+</div>
+</section>
+
+<section class="band about" id="about">
+<div class="wrap">
+<img src="img/kenzie-mal.jpg" alt="Kenzie hugging a senior dog">
+<div>
+<h2>Hi, I'm Kenzie</h2>
+<p>Echo's Pack is my small, owner-operated pet care business in Kansas City. When you book with me, you get me: the same face at your door, the same routine for your pup, and a quick photo update after every visit.</p>
+<p>I love the energetic trail dogs and the sleepy seniors equally, and I'm happy to work around meds, quirks and special routines.</p>
+<ul class="steps">
+<li><span><b>Reach out</b> with the form below, a call or a text.</span></li>
+<li><span><b>Free meet &amp; greet</b> so your pet and I can get acquainted.</span></li>
+<li><span><b>Book and relax.</b> You'll get photos and updates while you're away.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band contact" id="contact">
+<div class="wrap">
+<div>
+<h2>Let's set up a meet &amp; greet</h2>
+<p class="lede">Tell me a little about your pet and what you need. I usually reply the same day.</p>
+<div class="direct">
+<a href="tel:+19137359611"><span>Call or text</span><strong>913-735-9611</strong></a>
+<a href="mailto:kktreese@echospack.com"><span>Email</span><strong>kktreese@echospack.com</strong></a>
+</div>
+</div>
+<form id="form">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Phone or email<input name="reply" required></label>
+<label class="full">Pet name(s) and breed<input name="pets" placeholder="e.g. Juniper, golden retriever"></label>
+<fieldset class="full" style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:15px;margin-bottom:8px">I'm interested in</legend><div class="chips" id="chips"></div></fieldset>
+<label>Start date<input type="date" name="start"></label>
+<label>Neighborhood<input name="area" placeholder="e.g. Brookside"></label>
+<label class="full">Anything else?<textarea name="message" placeholder="Schedule, routines, quirks..."></textarea></label>
+<button class="btn gold full" type="submit" style="justify-content:center">Send message</button>
+<div class="sent" id="sent" role="status">Demo only: on the live site this message goes straight to kktreese@echospack.com.</div>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<span><i>Happy trails. Happy tails.</i></span>
+<span>Echo's Pack LLC · Kansas City · 913-735-9611</span>
+</div>
+</footer>
+
+<script>
+{
+const services=[
+{name:"Dog walks",desc:"One-on-one neighborhood walks or longer adventures, with a water refill and paw wipe when we get home.",rates:[["30 minutes","$20"],["45 minutes","$30"],["60 minutes","$40"]]},
+{name:"Drop-in visits",desc:"Potty break, fresh food and water, meds if needed, litter boxes scooped, and plenty of attention.",rates:[["30 minutes","$20"]]},
+{name:"Overnight stays",desc:"I stay in your home so your pets keep their routine and never spend a night alone.",rates:[["Per night","$65"]]},
+{name:"Basic obedience",desc:"Tailored training for the basics like loose-leash walking, sit, stay and come, for you and your dog together.",rates:[["Pricing","Ask me"]]}
+];
+const photos=[["golden","Golden retriever in fall leaves"],["gsp-leaves","German shorthaired pointer in red leaves"],["collie","Black and white collie mix"],["pug","Black pug with a chew toy"],["aussie","Fluffy dog on a walk"],["mal-paw","Senior Malinois giving a paw"],["jrt","Terrier mix sitting politely"],["greyhound","Brindle greyhound and a border collie"],["maltese","White Maltese at the park"],["lab","Red lab in the kitchen"],["gsp","Pointer on a walk"],["mal-couch","Senior Malinois on the couch"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("svc").innerHTML=services.map(s=>`<article class="card"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><ul class="rates">${s.rates.map(r=>`<li><span>${esc(r[0])}</span><b>${esc(r[1])}</b></li>`).join("")}</ul></article>`).join("");
+document.getElementById("chips").innerHTML=services.map(s=>`<label><input type="checkbox" name="service" value="${esc(s.name)}">${esc(s.name)}</label>`).join("");
+const g=document.getElementById("gallery");
+g.innerHTML=photos.map(p=>`<img src="img/${p[0]}.jpg" alt="${esc(p[1])}" loading="lazy">`).join("");
+const step=d=>g.scrollBy({left:d*(g.clientWidth*.8),behavior:"smooth"});
+document.getElementById("prev").onclick=()=>step(-1);
+document.getElementById("next").onclick=()=>step(1);
+g.tabIndex=0;
+g.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();document.getElementById("sent").style.display="block"});
+document.getElementById("reviewLink").addEventListener("click",e=>e.preventDefault());
+}
+</script>
+</body>
+</html>
