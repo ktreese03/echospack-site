@@ -68,12 +68,16 @@ nav .btn{min-height:40px;padding:0 16px}
 .reviews{background:var(--card);border-block:1px solid var(--line)}
 .rhead{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
 .stars{color:var(--gold);letter-spacing:2px;font-size:22px}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-top:30px;align-items:start}
+.rgrid{display:flex;gap:18px;margin-top:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin;align-items:stretch}
+.rgrid .rcard{flex:none;width:min(440px,84vw);scroll-snap-align:start;display:flex;flex-direction:column}
+.rcard q.clamp{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.more{background:none;border:0;padding:0;margin:0 0 10px;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer;align-self:flex-start;min-height:32px}
+.rfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 .rcard{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
 .rcard .who{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .rcard q{display:block;font-size:17px;font-style:italic;margin:0 0 10px;quotes:"\201C""\201D"}
 .rcard q::before{content:open-quote}.rcard q::after{content:close-quote}
-.rcard cite{font-size:14px;color:var(--soft);font-style:normal}
+.rcard cite{font-size:14px;color:var(--soft);font-style:normal;margin-top:auto}
 
 .faq{border-block:1px solid var(--line)}
 .faqlist{display:grid;gap:12px;margin-top:30px;max-width:900px}
@@ -170,9 +174,9 @@ footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
 <div class="wrap">
 <div class="rhead">
 <div><h2>Kind words from my clients</h2><p class="lede"><span class="stars">★★★★★</span> 5.0 on Google</p></div>
-<a class="btn ghost" href="https://www.google.com/search?q=Echo%27s+Pack+LLC+Kansas+City" id="reviewLink">See all and leave a review</a>
 </div>
-<div class="rgrid" id="google-reviews"></div>
+<div class="rgrid" id="google-reviews" tabindex="0" aria-label="Client reviews"></div>
+<div class="rfoot"><a class="btn ghost" href="https://www.google.com/search?q=Echo%27s+Pack+LLC+Kansas+City">See all and leave a review</a><div class="arrows"><button id="rprev" aria-label="Previous review">&larr;</button><button id="rnext" aria-label="Next review">&rarr;</button></div></div>
 </div>
 </section>
 
@@ -269,7 +273,19 @@ const faqs=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("svc").innerHTML=services.map(s=>`<article class="card"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><ul class="rates">${s.rates.map(r=>`<li><span>${esc(r[0])}</span><b>${esc(r[1])}</b></li>`).join("")}</ul></article>`).join("");
 document.getElementById("chips").innerHTML=services.map(s=>`<label><input type="checkbox" name="service" value="${esc(s.name)}">${esc(s.name)}</label>`).join("");
-document.getElementById("google-reviews").innerHTML=reviews.map(r=>`<div class="rcard"><div class="stars">★★★★★</div><q>${esc(r[0])}</q><cite>&mdash; ${esc(r[1])}</cite></div>`).join("");
+const rg=document.getElementById("google-reviews");
+rg.innerHTML=reviews.map(r=>`<div class="rcard"><div class="stars">★★★★★</div><q class="clamp">${esc(r[0])}</q><button class="more" type="button" hidden>Read more</button><cite>&mdash; ${esc(r[1])}</cite></div>`).join("");
+const fitMore=()=>rg.querySelectorAll(".rcard").forEach(c=>{const q=c.querySelector("q"),b=c.querySelector(".more");if(q.classList.contains("clamp"))b.hidden=q.scrollHeight<=q.clientHeight+2});
+fitMore();addEventListener("resize",fitMore);document.fonts&&document.fonts.ready.then(fitMore);
+rg.addEventListener("click",e=>{const b=e.target.closest(".more");if(!b)return;const q=b.previousElementSibling;const open=q.classList.toggle("clamp");b.textContent=open?"Read more":"Show less"});
+const rstep=d=>{const w=rg.querySelector(".rcard").offsetWidth+18;const end=rg.scrollLeft+rg.clientWidth>=rg.scrollWidth-4;if(d>0&&end)rg.scrollTo({left:0,behavior:"smooth"});else if(d<0&&rg.scrollLeft<4)rg.scrollTo({left:rg.scrollWidth,behavior:"smooth"});else rg.scrollBy({left:d*w,behavior:"smooth"})};
+document.getElementById("rprev").onclick=()=>{stopAuto();rstep(-1)};
+document.getElementById("rnext").onclick=()=>{stopAuto();rstep(1)};
+rg.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){stopAuto();rstep(1)}if(e.key==="ArrowLeft"){stopAuto();rstep(-1)}});
+let auto=null;
+const stopAuto=()=>{clearInterval(auto);auto=null};
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)auto=setInterval(()=>rstep(1),7000);
+["pointerdown","wheel","touchstart","focusin"].forEach(t=>rg.addEventListener(t,stopAuto,{passive:true}));
 document.getElementById("faqlist").innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
 const g=document.getElementById("gallery");
 g.innerHTML=photos.map(p=>`<img src="img/${p[0]}.jpg" alt="${esc(p[1])}" loading="lazy">`).join("");
