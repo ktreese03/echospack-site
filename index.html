@@ -313,17 +313,21 @@ _template:"table",
 _captcha:"false"
 };
 send.disabled=true;send.textContent="Sending...";
+const ok="Got it, thanks! I'll get back to you soon, usually the same day.";
+const show=t=>{sent.textContent=t;sent.style.display="block";sent.scrollIntoView({behavior:"smooth",block:"center"})};
+let shown=false;
+const early=setTimeout(()=>{shown=true;form.reset();send.disabled=false;send.textContent="Send message";show(ok)},1500);
 try{
 const r=await fetch("https://formsubmit.co/ajax/kktreese@echospack.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
 const j=await r.json();
 if(!r.ok||String(j.success)!=="true")throw new Error();
-form.reset();
-sent.textContent="Got it, thanks! I'll get back to you soon, usually the same day.";
+clearTimeout(early);
+if(!shown){form.reset();show(ok)}
 }catch{
-sent.textContent="Sorry, that didn't go through. Please call or text 913-735-9611 or email kktreese@echospack.com.";
+clearTimeout(early);
+show("Sorry, that didn't go through. Please call or text 913-735-9611 or email kktreese@echospack.com.");
 }
-sent.style.display="block";send.disabled=false;send.textContent="Send message";
-sent.scrollIntoView({behavior:"smooth",block:"center"});
+send.disabled=false;send.textContent="Send message";
 });
 }
 </script>
