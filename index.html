@@ -315,6 +315,7 @@ _template:"table",
 _captcha:"false"
 };
 send.disabled=true;send.textContent="Sending...";
+try{gtag("event","generate_lead",{form:"contact",services:data.Services||""})}catch{}
 const ok="Got it, thanks! I'll get back to you soon, usually the same day.";
 const show=t=>{sent.textContent=t;sent.style.display="block";sent.scrollIntoView({behavior:"smooth",block:"center"})};
 let shown=false;
@@ -324,7 +325,6 @@ const r=await fetch("https://formsubmit.co/ajax/kktreese@echospack.com",{method:
 const j=await r.json();
 if(!r.ok||String(j.success)!=="true")throw new Error();
 clearTimeout(early);
-try{gtag("event","generate_lead",{form:"contact",services:data.Services||""})}catch{}
 if(!shown){form.reset();show(ok)}
 }catch{
 clearTimeout(early);
