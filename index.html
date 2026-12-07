@@ -341,7 +341,10 @@ clearTimeout(early);
 if(!shown){form.reset();show(ok)}
 }catch{
 clearTimeout(early);
-show("Sorry, that didn't go through. Please call or text 913-735-9611 or email kktreese@echospack.com.");
+const body=Object.entries(data).filter(([k,v])=>!k.startsWith("_")&&v).map(([k,v])=>k+": "+v).join("\n");
+const enc=encodeURIComponent(body);
+sent.innerHTML='Sorry, my form is having trouble right now. Tap below to send it to me directly:<span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn" style="background:#2e3b2b;color:#f4efe3" href="sms:+19137359611?&body='+enc+'">Text it to me</a><a class="btn" style="background:#2e3b2b;color:#f4efe3" href="mailto:kktreese@echospack.com?subject='+encodeURIComponent("Echo's Pack inquiry")+'&body='+enc+'">Email it to me</a></span><span style="display:block;margin-top:10px;font-weight:500">Or call or text 913-735-9611.</span>';
+sent.style.display="block";sent.scrollIntoView({behavior:"smooth",block:"center"});
 }
 send.disabled=false;send.textContent="Send message";
 });
