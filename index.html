@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Echo's Pack</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FHNHB0Q1ZE"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-FHNHB0Q1ZE");</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-FHNHB0Q1ZE");gtag("config","AW-18564015011");</script>
 <meta name="description" content="Echo's Pack LLC: dog walking, dog park trips, pet taxi, drop-in visits, overnight pet sitting and basic obedience training in Kansas City.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -328,7 +328,7 @@ subject:"New Echo's Pack inquiry from "+fd.get("name"),
 from_name:"Echo's Pack website"
 };
 send.disabled=true;send.textContent="Sending...";
-try{gtag("event","generate_lead",{form:"contact",services:data.Services||""})}catch{}
+try{gtag("event","generate_lead",{form:"contact",services:data.Services||""});gtag("event","conversion",{send_to:"AW-18564015011/ZJEACJDU8rodEKPHgZRF"})}catch{}
 const ok="Got it, thanks! I'll get back to you soon, usually the same day.";
 const show=t=>{sent.textContent=t;sent.style.display="block";sent.scrollIntoView({behavior:"smooth",block:"center"})};
 let shown=false;
