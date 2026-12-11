@@ -7,7 +7,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const days = Math.min(Math.max(parseInt(url.searchParams.get("days") || "7", 10) || 7, 1), 42);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(start || "")) return json({ error: "bad start" }, 400);
 
-  const feeds = (env.CAL_FEEDS || "").split(/[\s,]+/).filter(Boolean);
+  const feeds = (env.CAL_FEEDS || env.CAL_FEED || "").split(/[\s,]+/).filter(Boolean);
   if (!feeds.length) return json({ configured: false, busy: [] });
 
   const cache = caches.default;
