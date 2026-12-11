@@ -121,6 +121,48 @@ textarea{min-height:110px;resize:vertical}
 .sent{display:none;grid-column:1/-1;padding:16px 18px;border-radius:12px;background:var(--gold);color:#2a2414;font-weight:700;font-size:17px}
 .lede .stars{font-size:18px;margin-right:6px}
 
+.avail .wrap>p.lede{margin-bottom:22px}
+.anav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.anav button,.anav label{min-height:44px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:700;padding:0 18px;cursor:pointer}
+.anav button:disabled{opacity:.35;cursor:default}
+.anav label{display:flex;align-items:center;gap:8px;font-weight:600}
+.anav input{min-height:0;padding:4px 6px;border:0;background:none;width:auto}
+.anav h3{font-size:22px;margin-right:auto;min-width:220px}
+.cal{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cal .hd{border:0;border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:10px 4px;text-align:center;background:none;color:var(--ink);font:inherit;cursor:pointer;line-height:1.2;min-height:56px}
+.cal .hd:first-child{border-left:0;cursor:default}
+.cal .hd b{display:block;font-size:13px;font-weight:600;color:var(--soft)}
+.cal .hd>span{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:700}
+.cal .hd.today>span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--forest);color:#f4efe3}
+.cal .hd:not(:disabled):hover{background:light-dark(#efe9da,#283226)}
+.cal .hd:disabled{cursor:default}
+.gut{position:relative;height:var(--h)}
+.gut span{position:absolute;right:8px;transform:translateY(-50%);font-size:12px;color:var(--soft);white-space:nowrap}
+.gut span:first-child{transform:none}
+.col{position:relative;height:var(--h);border-left:1px solid var(--line);background-color:light-dark(#e9f1e2,#25311f);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--hr) - 1px),var(--line) calc(var(--hr) - 1px),var(--line) var(--hr))}
+.col.past{opacity:.45;background-color:var(--card)}
+.avail{--cw:#e9b44c;--cd:#5fa8a0;--co:#4d5b9c;--cx:#b9b29c}
+.col i{position:absolute;background:var(--cx);color:#2a2414;border-radius:6px;font-style:normal;font-size:12px;line-height:1.2;font-weight:700;padding:3px 5px;overflow:hidden;box-shadow:0 0 0 1px var(--card)}
+.col i.w{background:var(--cw)}
+.col i.d{background:var(--cd)}
+.col i.o{background:var(--co);color:#f4efe3}
+.col i.u{background:repeating-linear-gradient(135deg,var(--cx) 0 8px,light-dark(#cfc8b2,#7d7764) 8px 16px)}
+.cap{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:6px}
+.cap em{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;color:#2a2414}
+.cap .w{background:var(--cw)}
+.cap .d{background:var(--cd)}
+.cap .o{background:var(--co);color:#f4efe3}
+.cap .full{background:none;color:var(--soft);text-decoration:line-through}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:14px}
+.legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.legend .lw::before{background:var(--cw)}
+.legend .ld::before{background:var(--cd)}
+.legend .lo::before{background:var(--co)}
+.legend .lx::before{background:var(--cx)}
+.legend .lf::before{background:light-dark(#e9f1e2,#25311f);border:1px solid var(--line)}
+.legend .h::before{display:none}
+.amsg{padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+@media(max-width:700px){.cal{grid-template-columns:36px repeat(7,minmax(0,1fr));border-radius:12px}.cal .hd{padding:8px 0}.cal .hd b{font-size:11px}.cal .hd>span{font-size:17px}.cal .hd.today>span{width:28px;height:28px}.cap em{font-size:10px;padding:0 5px}.gut span{font-size:10px;right:4px}.col i{left:1px;right:1px;padding:2px 3px;font-size:10px;border-radius:4px}.anav h3{min-width:0;width:100%}}
 footer{background:#222b20;color:#cfc8b4;padding:30px max(5vw,18px);font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
@@ -134,7 +176,7 @@ footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
 <header>
 <nav>
 <a class="brand" href="#top"><img src="img/logo.jpg" alt="Echo's Pack logo">Echo's Pack</a>
-<div class="links"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#availability">Availability</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 <a class="btn gold" href="#contact">Free meet &amp; greet</a>
 </nav>
 </header>
@@ -229,6 +271,22 @@ footer i{font-family:Fraunces,serif;color:var(--gold);font-size:17px}
 <h2>Questions I get a lot</h2>
 <p class="lede">Don't see yours? Just ask me.</p>
 <div class="faqlist" id="faqlist"></div>
+</div>
+</section>
+
+<section class="band avail" id="availability">
+<div class="wrap">
+<h2>My availability</h2>
+<p class="lede">Colored blocks are booked, green is open (7 AM to 9 PM, Central time). The numbers under each day show how many walk and drop-in spots are left. See something that works? Reach out and I'll confirm.</p>
+<div class="anav">
+<h3 id="wlabel">This week</h3>
+<button type="button" id="wprev" aria-label="Previous week">&larr; Prev</button>
+<button type="button" id="wnow">This week</button>
+<button type="button" id="wnext" aria-label="Next week">Next &rarr;</button>
+<label>Jump to <input type="date" id="wjump"></label>
+</div>
+<div id="days" aria-live="polite"></div>
+<div class="legend"><span class="lw">Walk</span><span class="ld">Drop-in</span><span class="lo">Overnight</span><span class="lx">Business (like meet &amp; greets) / unavailable</span><span class="lf">Open</span><span class="h">I take up to 5 walks and 5 drop-ins a day, and one overnight at a time. The numbers under each day are spots left, and "N" on a phone means the overnight is already taken. Tap a day to ask me about it.</span></div>
 </div>
 </section>
 
@@ -350,6 +408,83 @@ sent.style.display="block";sent.scrollIntoView({behavior:"smooth",block:"center"
 }
 send.disabled=false;send.textContent="Send message";
 });
+}
+</script>
+<script>
+{
+const TZ="America/Chicago",H0=7,H1=21,DAYMS=864e5;
+const days=document.getElementById("days"),wlabel=document.getElementById("wlabel"),prev=document.getElementById("wprev"),jump=document.getElementById("wjump");
+const offset=ts=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:TZ,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(ts)).map(x=>[x.type,x.value]));return Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute,+p.second)-Math.floor(ts/1e3)*1e3};
+const zoned=(y,m,d,h=0,mi=0)=>{const g=Date.UTC(y,m-1,d,h,mi);let u=g-offset(g);const o2=offset(u);if(g-o2!==u)u=g-o2;return u};
+const todayParts=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return[+p.year,+p.month,+p.day]};
+const ymd=t=>t.toISOString().slice(0,10);
+const mondayOf=t=>{const w=(t.getUTCDay()+6)%7;return new Date(t.getTime()-w*DAYMS)};
+const today=new Date(Date.UTC(...todayParts().map((v,i)=>i===1?v-1:v)));
+const thisMon=mondayOf(today);
+let week=thisMon;
+const fmtT=ts=>new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"}).format(new Date(ts)).replace(":00","");
+const fmtD=(t,o)=>new Intl.DateTimeFormat("en-US",{timeZone:"UTC",...o}).format(t);
+const range=(a,b)=>{const x=fmtT(a),y=fmtT(b);const sa=x.slice(-2),sb=y.slice(-2);return(sa===sb?x.slice(0,-3):x)+"\u2013"+y};
+const cache={};
+const load=async mon=>{
+const k=ymd(mon);
+if(cache[k])return cache[k];
+if(window.AVAIL_PREVIEW)return cache[k]=window.AVAIL_PREVIEW;
+const r=await fetch("/api/availability?start="+k+"&days=7");
+if(!r.ok)throw new Error(r.status);
+return cache[k]=await r.json();
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const render=async()=>{
+const mon=week,sun=new Date(mon.getTime()+6*DAYMS);
+wlabel.textContent=mon.getTime()===thisMon.getTime()?"This week":fmtD(mon,{month:"short",day:"numeric"})+" \u2013 "+fmtD(sun,{month:"short",day:"numeric",year:mon.getUTCFullYear()!==today.getUTCFullYear()||sun.getUTCFullYear()!==today.getUTCFullYear()?"numeric":undefined});
+prev.disabled=mon<=thisMon;
+jump.value=ymd(mon);
+days.innerHTML='<p class="amsg">Loading\u2026</p>';
+let data;
+try{data=await load(mon)}catch{days.innerHTML='<p class="amsg">I couldn\'t load my calendar right now. Reach out below and I\'ll let you know what\'s open.</p>';return}
+if(week!==mon)return;
+if(data.configured===false){days.innerHTML='<p class="amsg">My calendar is coming soon. Reach out below and I\'ll let you know what\'s open.</p>';return}
+const busy=data.busy||[];
+const small=innerWidth<700,hr=small?40:52,H=(H1-H0)*hr,MAXW=5,MAXD=5;
+const NAME={w:"Walk",d:"Drop-in",o:"Overnight",u:"Unavailable",x:"Business"};
+let head='<div class="hd"></div>',cols="";
+for(let i=0;i<7;i++){
+const d=new Date(mon.getTime()+i*DAYMS),y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate();
+const ds=zoned(y,m,dd),de=zoned(y,m,dd+1),noon=zoned(y,m,dd,12),w0=zoned(y,m,dd,H0),w1=zoned(y,m,dd,H1);
+const past=d<today,isToday=d.getTime()===today.getTime();
+const mine=busy.filter(([s,e])=>e>ds&&s<de);
+const starts=t=>mine.filter(([s,,k])=>k===t&&s>=ds).length;
+const nW=starts("w"),nD=starts("d");
+const night=mine.some(([s,e,k])=>k==="o"&&e>noon);
+const off=mine.some(([s,e,k])=>k==="u"&&s<=w0&&e>=w1);
+const lw=Math.max(0,MAXW-nW),ld=Math.max(0,MAXD-nD);
+let cap="";
+if(!past){
+if(off)cap='<em class="full">Off</em>';
+else{cap+=`<em class="w${lw?"":" full"}" title="${lw} walk spots left">${small?lw:lw+" walk"+(lw===1?"":"s")}</em><em class="d${ld?"":" full"}" title="${ld} drop-in spots left">${small?ld:ld+" drop-in"+(ld===1?"":"s")}</em>`;if(night)cap+=`<em class="o" title="Overnight already booked">${small?"N":"Overnight booked"}</em>`}
+}
+head+=`<button type="button" class="hd${isToday?" today":""}" data-day="${ymd(d)}"${past?" disabled":""} aria-label="Ask about ${fmtD(d,{weekday:"long",month:"long",day:"numeric"})}"><b>${fmtD(d,{weekday:"short"})}</b><span>${dd}</span><div class="cap">${cap}</div></button>`;
+const vis=mine.map(([s,e,k])=>({s,e,k,a:Math.max(s,w0),b:Math.min(e,w1)})).filter(x=>x.b>x.a).sort((p,q)=>p.a-q.a||q.b-p.b);
+let lanes=[],group=[],gEnd=0;
+const flush=()=>{const n=Math.max(...group.map(x=>x.lane))+1;group.forEach(x=>x.n=n);group=[];lanes=[]};
+for(const x of vis){if(group.length&&x.a>=gEnd)flush();let l=lanes.findIndex(t=>t<=x.a);if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=x.b;x.lane=l;group.push(x);gEnd=Math.max(gEnd,x.b)}
+if(group.length)flush();
+const blocks=vis.map(x=>{const top=(x.a-w0)/(w1-w0)*H,h=Math.max((x.b-x.a)/(w1-w0)*H,6);const lab=x.s<=ds&&x.e>=de?"All day":x.s<w0?"until "+fmtT(x.e):x.e>w1?"from "+fmtT(x.s):range(x.s,x.e);const short=lab==="All day"?(small?"Off":NAME[x.k]):small?(x.s<w0?"til "+fmtT(x.e):fmtT(Math.max(x.s,w0))).replace(/ ([AP])M/,(q,c)=>c.toLowerCase()):(x.n>1?lab:NAME[x.k]+" "+lab);const w=100/x.n;return`<i class="${x.k}" style="top:${top.toFixed(1)}px;height:${h.toFixed(1)}px;left:calc(${(x.lane*w).toFixed(2)}% + 2px);width:calc(${w.toFixed(2)}% - 4px)" title="${NAME[x.k]} ${lab}">${h>=14?short:""}</i>`}).join("");
+cols+=`<div class="col${past?" past":""}">${blocks}</div>`;
+}
+let gut="";for(let h=H0;h<H1;h+=2)gut+=`<span style="top:${(h-H0)*hr}px">${h%12||12}${h<12?"a":"p"}</span>`;
+days.innerHTML=`<div class="cal" style="--h:${H}px;--hr:${hr}px">${head}<div class="gut">${gut}</div>${cols}</div>`;
+};
+const go=t=>{week=t<thisMon?thisMon:t;render()};
+prev.onclick=()=>go(new Date(week.getTime()-7*DAYMS));
+document.getElementById("wnext").onclick=()=>go(new Date(week.getTime()+7*DAYMS));
+document.getElementById("wnow").onclick=()=>go(thisMon);
+jump.min=ymd(today);
+jump.onchange=()=>{if(jump.value)go(mondayOf(new Date(jump.value+"T00:00:00Z")))};
+days.addEventListener("click",e=>{const b=e.target.closest(".hd[data-day]");if(!b)return;const f=document.querySelector('#form input[name="start"]');if(f)f.value=b.dataset.day;document.getElementById("contact").scrollIntoView({behavior:"smooth"});setTimeout(()=>document.querySelector('#form input[name="name"]')?.focus({preventScroll:true}),600)});
+render();
+matchMedia("(max-width:700px)").addEventListener("change",render);
 }
 </script>
 </body>
