@@ -21,17 +21,19 @@ export async function onRequestGet({ request, env, waitUntil }) {
 
   let busy = [];
   let failed = 0;
-  await Promise.all(feeds.map(async f => {
+  const problems = [];
+  await Promise.all(feeds.map(async (f, i) => {
     try {
       const r = await fetch(f.replace(/^webcal:/, "https:"), { cf: { cacheTtl: 300 } });
       if (!r.ok) throw new Error(r.status);
       busy.push(...busyFromIcs(await r.text(), from, to));
     } catch (e) {
       failed++;
+      problems.push({ feed: i + 1, host: (() => { try { return new URL(f.replace(/^webcal:/, "https:")).host; } catch { return "bad link"; } })(), error: String(e.message || e).slice(0, 60) });
     }
   }));
 
-  const res = json({ configured: true, partial: failed > 0, busy: mergeByType(busy) });
+  const res = json({ configured: true, partial: failed > 0, feeds: feeds.length, problems, busy: mergeByType(busy) });
   res.headers.set("Cache-Control", "public, max-age=300");
   if (!failed) waitUntil(cache.put(key, res.clone()));
   return res;
